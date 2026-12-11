@@ -33,6 +33,10 @@
       <gearDisplay controller="ctrl_roomtype" pages="2"/>
       <Button title="换一题" icon="ui://gj0r6g5ijorf1h"/>
     </component>
+    <component id="n37_uynw" name="UI_BTN_ANSWER" src="pz9v1d" fileName="comp/CompBtnAdScale.xml" pkg="gj0r6g5i" xy="741,1535" size="230,99" group="n13_ifzr">
+      <gearDisplay controller="ctrl_roomtype" pages="2"/>
+      <Button title="答案" icon="ui://gj0r6g5ijorf1f"/>
+    </component>
     <group id="n13_ifzr" name="n13" xy="387,1535" size="0,0" advanced="true" layout="hz" colGap="119" excludeInvisibles="true">
       <relation target="" sidePair="center-center,middle-middle"/>
     </group>
