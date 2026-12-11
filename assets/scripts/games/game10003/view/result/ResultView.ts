@@ -98,7 +98,7 @@ export class ResultView extends FGUIResultView {
         data?.resultEffectFunc?.(resultFlag);
 
         this.act.play(() => {
-            MiniGameUtils.instance.showInterstitialAd("adunit-60af440d294b0df5");
+            MiniGameUtils.instance.showInterstitialAd("adunit-46dbfa4e227bc63a");
         });
     }
 
