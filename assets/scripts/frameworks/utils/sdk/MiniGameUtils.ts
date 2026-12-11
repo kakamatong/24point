@@ -85,11 +85,11 @@ export class MiniGameUtils {
                     DispatchEvent(FW_EVENT_NAMES.ON_SHOW, res);
                 });
 
-            const key = "adunit-51ac86a12a85009b";
-            this.createRewardedVideoAd(key);
+            // const key = "adunit-51ac86a12a85009b";
+            // this.createRewardedVideoAd(key);
 
-            const key2 = "adunit-cfaba8598989ee54";
-            this.createRewardedVideoAd(key2);
+            // const key2 = "adunit-cfaba8598989ee54";
+            // this.createRewardedVideoAd(key2);
 
             const key3 = "adunit-de2278b4cf3cab69";
             this.createRewardedVideoAd(key3);
@@ -449,7 +449,11 @@ export class MiniGameUtils {
      */
     getEnterOptionsSync(): any {
         if (this.isWeChatGame()) {
-            return (wx && wx.getEnterOptionsSync && wx.getEnterOptionsSync()) || (wx && wx.getLaunchOptionsSync && wx.getLaunchOptionsSync()) || {};
+            return (
+                (wx && wx.getEnterOptionsSync && wx.getEnterOptionsSync()) ||
+                (wx && wx.getLaunchOptionsSync && wx.getLaunchOptionsSync()) ||
+                {}
+            );
         }
         return {};
     }
