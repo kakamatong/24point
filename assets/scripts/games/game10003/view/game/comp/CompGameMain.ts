@@ -53,8 +53,6 @@ import { CompCtrl } from "./CompCtrl";
 import { CompPlayerHead } from "./CompPlayerHead";
 import { CompTimeLeft } from "./CompTimeLeft";
 
-/** 「查看答案」激励视频广告位 */
-const AD_UNIT_ANSWER = "adunit-de2278b4cf3cab69";
 import {
     FORWARD_MESSAGE_TYPE,
     GAME_PLAYER_INFO,
@@ -77,6 +75,9 @@ import { CompFireFlower } from "@game10003/view/game/comp/CompFireFlower";
 import { MiniGameUtils } from "@frameworks/utils/sdk/MiniGameUtils";
 import { LoadingView } from "@view/common/LoadingView";
 import { solveNumbers } from "@game10003/logic/Solver";
+
+/** 「查看答案」激励视频广告位 */
+const AD_UNIT_ANSWER = "adunit-de2278b4cf3cab69";
 
 /**
  * @class CompGameMain
