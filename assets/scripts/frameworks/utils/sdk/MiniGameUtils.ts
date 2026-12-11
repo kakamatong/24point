@@ -90,6 +90,9 @@ export class MiniGameUtils {
 
             const key2 = "adunit-cfaba8598989ee54";
             this.createRewardedVideoAd(key2);
+
+            const key3 = "adunit-de2278b4cf3cab69";
+            this.createRewardedVideoAd(key3);
         }
     }
 

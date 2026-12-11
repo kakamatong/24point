@@ -52,6 +52,16 @@ export class CompCtrl extends FGUICompCtrl {
     private _finished: boolean = false;
     /** 本局发牌数字（提交与撤销重置用） */
     private _dealNumbers: number[] = [];
+
+    /**
+     * @method getDealNumbers
+     * @description 获取本局发牌的4个数字（副本，避免外部修改内部状态）
+     * @returns {number[]} 当前牌面数字，未发牌时为空数组
+     * @public 供 CompGameMain 查看答案等功能读取牌面
+     */
+    public getDealNumbers(): number[] {
+        return this._dealNumbers.slice();
+    }
     /** 当前飞行 tween 引用 */
     private _flyTween: fgui.GTweener | null = null;
     /** 进行中的发牌入场动画 tween 列表（新发牌/重置/销毁时清理） */

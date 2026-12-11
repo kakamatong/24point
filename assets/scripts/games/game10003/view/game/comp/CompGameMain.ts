@@ -31,7 +31,7 @@ import {
     SprotoStepId,
     SprotoTotalResult,
 } from "../../../../../../types/protocol/game10003/s2c";
-import { FW_EVENT_NAMES } from "@frameworks/config/Config";
+import { FW_EVENT_NAMES, REWORD_VIDEOAD_CODE } from "@frameworks/config/Config";
 import { LobbySocketManager } from "@frameworks/LobbySocketManager";
 import { SprotoGameRoomReady } from "../../../../../../types/protocol/lobby/s2c";
 import { Logger } from "@frameworks/utils/Utils";
@@ -52,6 +52,9 @@ import { CompPlayers } from "./CompPlayers";
 import { CompCtrl } from "./CompCtrl";
 import { CompPlayerHead } from "./CompPlayerHead";
 import { CompTimeLeft } from "./CompTimeLeft";
+
+/** 「查看答案」激励视频广告位 */
+const AD_UNIT_ANSWER = "adunit-de2278b4cf3cab69";
 import {
     FORWARD_MESSAGE_TYPE,
     GAME_PLAYER_INFO,
@@ -72,6 +75,8 @@ import { TotalResultView } from "@game10003/view/result/TotalResultView";
 import "@game10003/view/game/comp/CompDisband";
 import { CompFireFlower } from "@game10003/view/game/comp/CompFireFlower";
 import { MiniGameUtils } from "@frameworks/utils/sdk/MiniGameUtils";
+import { LoadingView } from "@view/common/LoadingView";
+import { solveNumbers } from "@game10003/logic/Solver";
 
 /**
  * @class CompGameMain
@@ -496,6 +501,44 @@ export class CompGameMain extends FGUICompGameMain {
         GameSocketManager.instance.sendToServer(SprotoChangeQuestion, {}, (response: SprotoChangeQuestion.Response) => {
             if (!response || response.code !== 1) {
                 TipsView.showView({ content: response?.msg || "换题失败" });
+            }
+        });
+    }
+
+    /**
+     * @method onBtnAnswer
+     * @description 点击「查看答案」：拉起激励视频，完整观看后用弹窗展示本局参考答案；
+     *              答案由客户端 solver 对当前4个数字求解（与服务端同源，必然可解）
+     * @public 由 FGUI 基类 onClick 绑定调用（UI_BTN_ANSWER）
+     */
+    onBtnAnswer(): void {
+        const step = GameData.instance.gameStep;
+        const inRound = step === ENUM_GAME_STEP.START || step === ENUM_GAME_STEP.PLAYING;
+        const numbers = (this.UI_COMP_CTRL as CompCtrl)?.getDealNumbers() ?? [];
+        if (!inRound || numbers.length !== 4) {
+            TipsView.showView({ content: "当前没有可查看的题目" });
+            return;
+        }
+        LoadingView.showView({ content: "载入中...", time: 12 });
+        MiniGameUtils.instance.showRewardedVideoAd(AD_UNIT_ANSWER, (code: number) => {
+            LoadingView.hideView();
+            // 广告关闭时恢复播放背景音乐
+            SoundManager.instance.adCloseMusicPlay();
+            if (code === REWORD_VIDEOAD_CODE.SUCCESS) {
+                const answer = solveNumbers(numbers);
+                if (!answer) {
+                    TipsView.showView({ content: "当前题目暂无参考答案" });
+                    return;
+                }
+                PopMessageView.showView({
+                    title: "参考答案",
+                    content: answer,
+                    type: ENUM_POP_MESSAGE_TYPE.NUM1SURE,
+                });
+            } else if (code === REWORD_VIDEOAD_CODE.NOT_OVER) {
+                TipsView.showView({ content: "看完视频才能查看答案哦" });
+            } else {
+                TipsView.showView({ content: "视频广告播放失败" });
             }
         });
     }
